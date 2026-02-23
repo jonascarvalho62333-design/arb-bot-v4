@@ -1,0 +1,243 @@
+╔══════════════════════════════════════════════════════════════════╗
+║   BOT DE ARBITRAGEM POLONIEX × DEX — GUIA DE INSTALAÇÃO        ║
+║   Windows 11  |  Bot totalmente independente                    ║
+╚══════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+O QUE ESTE BOT FAZ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+O bot lê sua planilha (pares_usdt_kcex.csv) e monitora
+continuamente todos os ativos listados, comparando ao mesmo tempo:
+
+  • Livro de ordens (bid/ask) na Poloniex — coluna A da planilha
+  • Preço e liquidez no DexScreener      — coluna B da planilha
+  • Rede da blockchain                   — coluna C (só no Telegram)
+
+Quando detecta uma diferença de preço que gera o lucro mínimo
+exigido, você recebe uma notificação no Telegram com:
+  - Todos os detalhes da oportunidade
+  - Botão para copiar o contrato
+  - Botão para congelar temporariamente
+  - Botão para bloquear permanentemente
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PASSO 1 — INSTALAR O PYTHON (se ainda não tiver)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Acesse: https://www.python.org/downloads/
+2. Clique no botão amarelo "Download Python 3.x.x"
+3. Execute o instalador baixado
+4. ⚠️ IMPORTANTE: marque "Add Python to PATH" antes de instalar
+5. Clique em "Install Now"
+6. Após instalar, abra o Prompt de Comando e teste:
+     python --version
+   Deve aparecer: Python 3.x.x
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PASSO 2 — CRIAR SEU BOT NO TELEGRAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+A) Criar o bot:
+   1. Abra o Telegram e busque por: @BotFather
+   2. Clique em START, depois envie: /newbot
+   3. Dê um nome ao bot (ex: "Meu Monitor de Arbitragem")
+   4. Dê um username terminando em "bot" (ex: meuarb_bot)
+   5. O BotFather vai te enviar um TOKEN assim:
+        7123456789:AAFxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   ⚠️ GUARDE este token — você vai precisar dele
+
+B) Descobrir seu Chat ID:
+   1. Busque @userinfobot no Telegram
+   2. Clique em START
+   3. Ele mostrará seu ID, ex: 123456789
+   ⚠️ GUARDE este número
+
+C) Ative o seu bot:
+   1. Clique no link que o BotFather enviou (@seu_bot)
+   2. Clique em START (obrigatório para receber mensagens)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PASSO 3 — CONFIGURAR O BOT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Abra a pasta do bot (onde estão estes arquivos)
+2. Clique com botão direito em config.py → "Abrir com" → Bloco de Notas
+3. Encontre e edite estas duas linhas:
+
+   TELEGRAM_TOKEN   = "SEU_TOKEN_AQUI"
+   TELEGRAM_CHAT_ID = "SEU_CHAT_ID_AQUI"
+
+   Substitua pelos valores do Passo 2:
+
+   TELEGRAM_TOKEN   = "7123456789:AAFxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   TELEGRAM_CHAT_ID = "123456789"
+
+4. Salve o arquivo (CTRL+S) e feche o Bloco de Notas
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PASSO 4 — INSTALAR AS DEPENDÊNCIAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Abra o Prompt de Comando:
+   Pressione Windows + R → digite cmd → Enter
+
+2. Navegue até a pasta do bot:
+   cd C:\arb_bot   (ou o caminho onde você extraiu o arquivo)
+
+3. Execute:
+   pip install -r requirements.txt
+
+4. Aguarde a instalação. Pode levar alguns minutos.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PASSO 5 — EXECUTAR O BOT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. No Prompt de Comando (ainda na pasta do bot):
+   python main.py
+
+2. Você verá na tela:
+   ╔═══════════════════════════════════╗
+   ║  BOT DE ARBITRAGEM Poloniex × DEX ║
+   ╚═══════════════════════════════════╝
+
+3. Em seguida, mensagens de inicialização e, no Telegram:
+   "🚀 Bot de Arbitragem iniciado! 321 ativos na planilha..."
+
+4. O bot fica rodando continuamente.
+   NÃO feche o Prompt de Comando.
+
+Para parar: pressione CTRL+C na janela do Prompt de Comando.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ENTENDENDO AS NOTIFICAÇÕES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Exemplo de notificação:
+
+  🟢 ARBITRAGEM — CASO 1
+  Compra DEX (KCEX) → Venda Poloniex
+
+  🪙 Token: AAVE
+  📑 Par Poloniex: AAVE_USDT
+  🌐 Rede: ETH
+
+  ━━━ PREÇOS ━━━
+  🔍 Preço DEX: $89.50 USDT
+  📊 Melhor Bid Poloniex: $93.20 USDT
+
+  ━━━ FINANCEIRO ━━━
+  📈 Spread: 4.13%
+  💼 Tamanho da operação: 89.50 USDT
+  ✅ Lucro LÍQUIDO: +3.70 USDT (4.13%)
+
+  ━━━ CONTRATO ━━━
+  0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9
+
+  [📋 Copiar Contrato]
+  [❄️ Congelar (temp.)]  [🚫 Bloquear (perm.)]
+
+OS DOIS CASOS:
+  🟢 CASO 1: Compra na DEX/KCEX → Vende na Poloniex
+     (o preço DEX está mais baixo que os bids da Poloniex)
+
+  🔵 CASO 2: Compra na Poloniex → Vende na DEX/KCEX
+     (o preço DEX está mais alto que os asks da Poloniex)
+
+OS 3 BOTÕES:
+  📋 Copiar Contrato  → Copia o endereço do contrato automaticamente
+  ❄️ Congelar         → Para notificações deste ativo até reiniciar
+  🚫 Bloquear         → Para notificações permanentemente (persiste)
+
+COOLDOWN:
+  Após uma notificação, o mesmo ativo aguarda 30 minutos antes
+  de ser notificado novamente, mesmo que a oportunidade persista.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COMANDOS DO BOT NO TELEGRAM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Envie estes comandos diretamente no chat com seu bot:
+
+  /status           → Mostra quantos ativos estão sendo monitorados,
+                      bloqueados, congelados e em cooldown
+
+  /lista            → Lista todos os ativos e o estado de cada um
+
+  /descongelar AAVE → Descongela o token AAVE (use o símbolo base,
+                      sem "USDT")
+
+  /start            → Exibe o menu de ajuda
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TABELAS DE LUCRO MÍNIMO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CASO 1 (Compra DEX → Vende Poloniex):
+  Operação < 10 USDT   → exige ≥ 0,50 USDT de lucro
+  Operação 10–20 USDT  → exige ≥ 5% do valor
+  Operação 20–30 USDT  → exige ≥ 1,00 USDT
+  Operação 30–40 USDT  → exige ≥ 1,50 USDT
+  Operação 40–100 USDT → exige ≥ 3,50 USDT
+  Operação > 100 USDT  → exige ≥ 3,5% do valor
+
+CASO 2 (Compra Poloniex → Vende DEX):
+  Operação 0–30 USDT   → exige ≥ 1,00 USDT de lucro
+  Operação 30–100 USDT → exige ≥ 2,00 USDT
+  Operação > 100 USDT  → exige ≥ 3,5% do valor
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ESTRUTURA DE ARQUIVOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+arb_bot/
+│
+├── main.py                ← Execute este arquivo
+├── config.py              ← Configurações (TOKEN, CHAT_ID aqui)
+├── pares_usdt_kcex.csv    ← Planilha de ativos (fonte única de dados)
+├── requirements.txt       ← Dependências Python
+├── LEIA-ME.txt            ← Este arquivo
+│
+├── modules/               ← Código interno (não edite)
+│   ├── csv_loader.py      ← Lê a planilha
+│   ├── polo_ws.py         ← WebSocket Poloniex (order books)
+│   ├── dex_client.py      ← Consultas DexScreener por contrato
+│   ├── rate_limiter.py    ← Controle de taxa de requisições
+│   ├── arbitrage.py       ← Motor de cálculo de oportunidades
+│   ├── state_db.py        ← Banco de dados de estado (SQLite)
+│   ├── state_manager.py   ← Freeze, bloqueio, cooldown
+│   ├── notifier.py        ← Formata e envia notificações
+│   ├── telegram_bot.py    ← Bot Telegram + handlers dos botões
+│   └── monitor.py         ← Loop de monitoramento principal
+│
+├── data/                  ← Banco de estado (criado automaticamente)
+│   └── state.db
+│
+└── logs/                  ← Um arquivo de log por execução
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROBLEMAS COMUNS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ "CONFIGURAÇÃO INCOMPLETA"
+   → Preencha TELEGRAM_TOKEN e TELEGRAM_CHAT_ID em config.py
+
+❌ "Planilha não encontrada"
+   → Certifique-se de que pares_usdt_kcex.csv está na mesma pasta
+
+❌ "ModuleNotFoundError"
+   → Execute: pip install -r requirements.txt
+
+❌ "Telegram: Unauthorized"
+   → O TOKEN está errado. Confira com o @BotFather
+
+❌ Bot inicia mas não recebo mensagens
+   → Verifique se enviou /start para o seu bot no Telegram
+   → Confirme se o TELEGRAM_CHAT_ID está correto
+
+❌ Nenhuma oportunidade detectada
+   → Isso é normal. Oportunidades genuínas são raras.
+   → Use /status para confirmar que ativos estão sendo monitorados.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

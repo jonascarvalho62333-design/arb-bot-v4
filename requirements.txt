@@ -1,0 +1,11 @@
+# requirements.txt — Bot de Arbitragem Poloniex × DEX
+# Instale com: pip install -r requirements.txt
+
+# WebSocket assíncrono (conexão com Poloniex)
+websockets>=12.0
+
+# HTTP assíncrono (consultas ao DexScreener)
+aiohttp>=3.9.0
+
+# Bot Telegram com suporte a asyncio e botões inline
+python-telegram-bot[job-queue]>=21.0
